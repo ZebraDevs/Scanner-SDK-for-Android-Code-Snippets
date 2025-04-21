@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ConnectScannerOnRelaunch</string>
+    <string name="continue_txt">Continue</string>
+    <string name="cancel">Cancel</string>
+</resources>
