@@ -1,6 +1,11 @@
 package com.zebra.connectscanner;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -137,7 +142,21 @@ public class MainActivity extends AppCompatActivity implements IDcsSdkApiDelegat
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Android 15+ (target SDK 35+) always draws edge-to-edge. Opt in on older versions too
+        // so the layout behaves the same everywhere, then pad the views by the system bar insets.
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
+        setSupportActionBar((Toolbar) findViewById(R.id.toolbar));
+
+        final View appBar = findViewById(R.id.app_bar);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            // App bar sits under the status bar; content stays clear of the navigation bar.
+            appBar.setPadding(0, insets.top, 0, 0);
+            view.setPadding(insets.left, 0, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         // Initialization of UI components.
         barcodeDisplayArea = (FrameLayout) findViewById(R.id.scan_to_connect_barcode);

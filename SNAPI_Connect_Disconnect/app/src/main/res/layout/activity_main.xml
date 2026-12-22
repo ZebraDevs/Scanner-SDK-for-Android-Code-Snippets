@@ -1,91 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white"
     tools:context=".MainActivity">
 
-    <RelativeLayout
-        android:id="@+id/snapi_layout"
+    <!-- App bar replaces the window action bar so the content is laid out below it
+         and the status bar inset can be applied as top padding on every API level. -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/app_bar"
+        style="@style/Widget.MaterialComponents.AppBarLayout.PrimarySurface"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:visibility="visible"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="0dp">
+        android:layout_height="wrap_content">
 
-        <TableRow
-            android:id="@+id/cable_connection_instructions"
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            style="@style/Widget.MaterialComponents.Toolbar.PrimarySurface"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:layout_marginLeft="18dp"
-            android:layout_marginRight="18dp"
-            android:layout_gravity="left">
-            <ImageView
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
-                android:src="@drawable/nav_find_cabled_scanners"
-                android:padding="10dp" />
+            android:layout_height="?attr/actionBarSize"
+            app:title="@string/app_name" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <RelativeLayout
+            android:id="@+id/snapi_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="visible"
+            tools:layout_editor_absoluteX="0dp"
+            tools:layout_editor_absoluteY="0dp">
+
+            <TableRow
+                android:id="@+id/cable_connection_instructions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginLeft="18dp"
+                android:layout_marginRight="18dp"
+                android:layout_gravity="left">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:src="@drawable/nav_find_cabled_scanners"
+                    android:padding="10dp" />
+                <TextView
+                    android:textSize="16dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/instruction_snapi"
+                    android:gravity="center_vertical"
+                    android:textColor="@color/black"
+                    android:textAlignment="gravity" />
+            </TableRow>
+
+            <FrameLayout
+                android:layout_below="@+id/cable_connection_instructions"
+                android:id="@+id/scan_to_connect_barcode"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginBottom="100dp" />
+
             <TextView
-                android:textSize="16dp"
+                android:id="@+id/com_mode"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/instruction_snapi"
-                android:gravity="center_vertical"
-                android:textAlignment="gravity" />
-        </TableRow>
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="20dp"
+                android:textColor="@color/black"
+                android:text="SNAPI mode">
 
-        <FrameLayout
-            android:layout_below="@+id/cable_connection_instructions"
-            android:id="@+id/scan_to_connect_barcode"
+            </TextView>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/barcode_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginBottom="100dp" />
+            android:visibility="gone"
+            tools:layout_editor_absoluteX="0dp"
+            tools:layout_editor_absoluteY="0dp"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/data_view"
+                android:textSize="18dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Barcode Data View"
+                android:textColor="@color/black"
+                android:layout_centerHorizontal="true"
+                >
+            </TextView>
 
-        <TextView
-            android:id="@+id/com_mode"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginBottom="20dp"
-            android:textColor="@color/purple_700"
-            android:text="SNAPI mode">
+            <androidx.recyclerview.widget.RecyclerView
+                android:layout_below="@+id/data_view"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scrollbars="vertical"
+                android:id="@+id/recyclerView">
+            </androidx.recyclerview.widget.RecyclerView>
+        </RelativeLayout>
 
-        </TextView>
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:id="@+id/barcode_layout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="0dp"
-        android:orientation="vertical">
-        <TextView
-            android:id="@+id/data_view"
-            android:textSize="18dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Barcode Data View"
-            android:textColor="@color/black"
-            android:layout_centerHorizontal="true"
-            >
-        </TextView>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:layout_below="@+id/data_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scrollbars="vertical"
-            android:id="@+id/recyclerView">
-        </androidx.recyclerview.widget.RecyclerView>
-    </RelativeLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

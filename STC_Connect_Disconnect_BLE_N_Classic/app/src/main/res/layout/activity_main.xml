@@ -30,7 +30,7 @@
             android:layout_centerHorizontal="true"
             android:layout_alignParentBottom="true"
             android:layout_marginBottom="20dp"
-            android:textColor="@color/purple_700">
+            android:textColor="@color/black">
 
         </TextView>
     </RelativeLayout>

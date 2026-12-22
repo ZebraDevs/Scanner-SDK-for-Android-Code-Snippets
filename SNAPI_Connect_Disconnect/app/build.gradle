@@ -3,26 +3,26 @@ plugins {
 }
 
 android {
-    namespace 'com.zebra.connectscanner'
-    compileSdk 33
+    namespace = 'com.zebra.connectscanner'
+    compileSdk = 35
 
     defaultConfig {
-        applicationId "com.zebra.connectscanner"
-        minSdk 19
-        targetSdk 33
-        versionCode 1
-        versionName "1.0"
+        applicationId = "com.zebra.connectscanner"
+        minSdk = 21
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
 }
 
@@ -31,6 +31,6 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation files('libs/barcode_scanner_library_v2.6.19.0-release.aar')
+    implementation files('libs/barcode_scanner_library_v2.7.7.0-release.aar')
 
 }
